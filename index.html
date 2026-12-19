@@ -80,7 +80,7 @@
 
   <div class="card oculto" id="resultado">
     <h2 style="margin-top:0">✅ ¡Sorteo hecho!</h2>
-    <p class="nota">Manda a cada persona <b>su</b> enlace. Al abrirlo verá solo a quién le ha tocado. Tú tampoco sabes nada, así que puedes participar sin problema.</p>
+    <p class="nota">Manda a cada persona <b>su</b> enlace. Al abrirlo verá solo a quién le ha tocado. Aquí no se ve quién regala a quién, así que tú también puedes participar. Abre solo <b>tu</b> enlace: si abres el de otra persona, verás a quién le ha tocado.</p>
     <div id="lista"></div>
     <p class="nota" style="margin-top:16px">Los enlaces se guardan en este navegador por si cierras la página. Si repites el sorteo, los enlaces anteriores dejan de valer, así que avisa a todas.</p>
     <button class="ghost" id="btnNuevo" style="margin-top:6px">↺ Hacer un sorteo nuevo</button>
@@ -95,6 +95,7 @@
     <div id="cerrado">
       <p style="margin-top:0">Toca el regalo para descubrir a quién le haces el regalo</p>
       <button class="regalo" id="btnRegalo" aria-label="Abrir regalo">🎁</button>
+      <p class="nota" id="aviso"></p>
       <p class="nota">Asegúrate de que nadie está mirando tu pantalla 👀</p>
     </div>
     <div id="abierto" class="oculto">
@@ -257,6 +258,7 @@
     document.title = datos.e + " · Amigo invisible";
     $("tituloEvento").textContent = "🎄 " + datos.e;
     $("saludo").textContent = "¡Hola, " + datos.de + "!";
+    $("aviso").textContent = "⚠️ Este enlace es solo para " + datos.de + ". Si no eres " + datos.de + ", no abras el regalo.";
     $("btnRegalo").addEventListener("click", ()=>{
       $("btnRegalo").classList.add("abierto");
       setTimeout(()=>{
